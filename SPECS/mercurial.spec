@@ -3,7 +3,7 @@
 Summary: Mercurial -- a distributed SCM
 Name: mercurial
 Version: 2.6.2
-Release: 2%{?dist}
+Release: 4%{?dist}
 #Release: 1.rc1%{?dist}
 
 #%define upstreamversion %{version}-rc
@@ -195,6 +195,12 @@ rm -rf $RPM_BUILD_ROOT
 ##cd tests && %{__python} run-tests.py
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.6.2-4
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.6.2-3
+- Mass rebuild 2013-12-27
+
 * Fri Oct 4 2013 Ondrej Oprala <ooprala@redhat.com> - 2.6.2-2
 - Use an absolute pathname in hg-ssh's shebang (#987029)
 
