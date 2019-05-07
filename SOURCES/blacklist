@@ -1,0 +1,3 @@
+test-https.t
+test-profile.t
+test-wireproto-exchangev2.t
