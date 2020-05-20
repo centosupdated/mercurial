@@ -3,7 +3,7 @@
 Summary: Mercurial -- a distributed SCM
 Name: mercurial
 Version: 2.6.2
-Release: 10%{?dist}
+Release: 11%{?dist}
 #Release: 1.rc1%{?dist}
 
 #%define upstreamversion %{version}-rc
@@ -26,6 +26,7 @@ Patch5: mercurial-cve-2017-9462.patch
 Patch6: mercurial-cve-2017-1000115-1000116.patch
 Patch7: mercurial-cve-2018-1000132.patch
 Patch8: mercurial-cve-2018-13346-cve-2018-13347.patch
+Patch9: mercurial-fix-cve-2018-13346-cve-2018-13347-regression.patch
 
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
 BuildRequires: python python-devel
@@ -103,6 +104,7 @@ documentation.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
 
 %build
 make all
@@ -209,6 +211,10 @@ rm -rf $RPM_BUILD_ROOT
 #cd tests && %%{__python} run-tests.py
 
 %changelog
+* Thu Oct 10 2019 Marcel Plch <mplch@redhat.com> - 2.6.2-11
+- Fix a regression caused by previous CVE fix
+- Resolves: rhbz#1740266
+
 * Tue May 07 2019 Marcel Plch <mplch@redhat.com> - 2.6.2-10
 - Add missing hunk for CVE-2018-13347 patch
 - Related: CVE-2018-13347
